@@ -7,4 +7,4 @@ In this way, event sourcing and DDD work together to provide a highly flexible, 
 
 Final architectural pattern used used in conjunction with event sourcing and DDD is CQRS. CQRS pattern is used to manage the separation of concerns between the read and write models, with the write model updating the Aggregate's state and the read model providing optimized querying capabilities.
 
-This library provides way to work easily with Aggregate roots and DDD (command side). Projection of aggregate streams into different data models in not part of this library and will be provided in future as separate package.
+This library provides way to work easily with Aggregate roots and DDD (command side). Projection of aggregate streams into different data models in not part of this library and will be provided in future as a separate package.
