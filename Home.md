@@ -1,0 +1,1 @@
+This is a no nonsense, lightweight library that provides everything you need to build event sourced solutions from scratch. It currently uses [EventStore db](https://www.eventstore.com/) to persist streams of events. Implementation of other backing stores would be matter of just implementing .Core interface.
