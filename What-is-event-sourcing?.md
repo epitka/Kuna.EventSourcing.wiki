@@ -1,0 +1,10 @@
+Event sourcing is a simple software architecture pattern that describes how the state of application is persisted and reconstituted. Instead of storing the current state of an application in a traditional database, event sourcing stores all changes to the application's state as a series of events over time. This allows for the reconstruction of the current state of the application at any given point in time by replaying the events from the beginning. 
+That is all that event sourcing is about. Pretty simple :)
+
+Event sourcing is often used in conjunction with Domain-Driven Design (DDD) to implement the concept of Aggregates, which represent a cluster of related data and behavior within a domain. In DDD, an Aggregate is a cluster of domain objects that can be treated as a single unit with regards to data changes and consistency. Event sourcing allows the implementation of Aggregates as an event-based history of all changes to their state, which can then be used to recreate the current state of the Aggregate by replaying the events in order.
+This allows for a clear separation of concerns between the Aggregate's state and behavior, and the application's infrastructure for storing and retrieving the state. The events represent the facts of what has happened in the past, and the Aggregate's behavior is used to enforce business rules and transition the Aggregate from one state to another.
+In this way, event sourcing and DDD work together to provide a highly flexible, scalable, and audit-able way to manage the complexity of domain-driven systems.
+
+Final architectural pattern used used in conjunction with event sourcing and DDD is CQRS. CQRS pattern is used to manage the separation of concerns between the read and write models, with the write model updating the Aggregate's state and the read model providing optimized querying capabilities.
+
+This library provides way to work easily with Aggregate roots and DDD (command side). Projection of aggregate streams into different data models in not part of this library and will be provided in future as separate package.
