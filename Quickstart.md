@@ -69,6 +69,8 @@ public partial class ShoppingCart
 
 In order to set identity of the aggregate, `SetId` method must be called. You should call this method for `Create` type event; however, method is idempotent and will not throw, unless you try to change identity of the aggregate.
 
+### Persisting aggregate
+
 
 
 
