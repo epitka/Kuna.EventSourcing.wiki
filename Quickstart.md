@@ -34,11 +34,12 @@ Let’s unpack code  above. We are defining an aggregate `ShoppingCart` that has
         this.RaiseEvent(@event);
     }
 ```
-You could create and expose a static Create method and pass in parameters. However, my preferred approach is to just pass the domain command to aggregate. This command processing method then calls a private constructor that "raises" an event. But wait, how was state changed and what sets an Id?
+It is best practice to expose static factory method to create instance. You could call it `Create` and provide input parameters. However, my preferred approach is to just pass the domain command to aggregate. This command processing method then calls a private constructor that "raises" an event. 
+At this point you are probably wondering, how was state changed and what sets an Id?
 
 ### Changing state of the aggregate
 
-To change state of the aggregate you need to add an `Apply` method to `State` that accepts event and mutates state. NOTE: method must be called `Apply` in order to properly re-construct aggregate from persistent storage. This `Apply` method should not have any business logic, and should just mutate state.
+To change state of the aggregate you need to add an `Apply` method to `State` that accepts event and mutates state. NOTE: method must be called `Apply` in order to properly re-construct aggregate from persistent storage. `Apply` method must not have any business logic, and should just mutate state.
 
 ```C#
 public partial class ShoppingCart
@@ -64,9 +65,9 @@ public partial class ShoppingCart
     }
 }
 ```
-### Setting aggregate identity
+### Setting identity of the aggregate
 
-In order to set identity of the aggregate, `SetId` method must be called. You should only call this method for `Create` event of the aggregate. However, method is idempotent and will not throw, unless you try to change identity of the aggregate.
+In order to set identity of the aggregate, `SetId` method must be called. You should call this method for `Create` type event; however, method is idempotent and will not throw, unless you try to change identity of the aggregate.
 
 
 
