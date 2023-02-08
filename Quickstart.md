@@ -71,6 +71,50 @@ In order to set identity of the aggregate, `SetId` method must be called. You sh
 
 ### Persisting aggregate
 
+To persist aggregate you need to create an implementation of a repository.
+```C#
+public sealed class ShoppingCartRepository
+   : AggregateRepository<Guid, ShoppingCart>,
+     IShoppingCartRepository
+{
+   public ShoppingCartRepository(
+       IAggregateStreamReader streamReader,
+       IAggregateStreamWriter streamWriter)
+       : base(streamReader, streamWriter)
+   {
+   }
+
+   public override string StreamPrefix => "cart-";
+}
+```
+
+For flexibility and performance reasons, we define prefix for the stream of events on the repository. For example, ShoppingCart with Id 123 for example will have a stream “cart-123”,  created in the  event store. This decouples stream prefix from aggregate name which can be helpful if you need to prototype something and you want to delete stream or copy stream to a new stream to fix issues in events structure for example.
+
+
+### Processing commands
+
+Command handlers are used to process commands issued against a domain. This is the write side of the CQRS process. Library provides a lightweight implementation of command dispatcher that implements mediator pattern. You can replace, if you desire with your own implementation, or you can use AOP to add additional behaviors, such as tracing to it for example. In the example below, we process OpenShoppingCart by passing that command to the Process method on the aggregate and then we save it to the repository. 
+
+``` C#
+public class OpenShoppingCartHandler: IHandleCommand<OpenShoppingCart>
+{
+   private readonly IShoppingCartRepository shoppingCartRepository;
+
+
+   public OpenShoppingCartHandler(IShoppingCartRepository shoppingCartRepository)
+   {
+       this.shoppingCartRepository = shoppingCartRepository;
+   }
+
+
+   public async Task Handle(OpenShoppingCart command, CancellationToken ct)
+   {
+       var cart = ShoppingCart.Process(command);
+
+       await this.shoppingCartRepository.Save(cart, ct);
+   }
+}
+```
 
 
 
