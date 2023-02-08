@@ -1,1 +1,1 @@
-This is a no nonsense, lightweight library that provides everything you need to build event sourced solutions from scratch. It currently uses [EventStore db](https://www.eventstore.com/) to persist streams of events.
+This is a no nonsense, lightweight library that provides everything you need to build event sourced solutions from scratch. It currently uses [EventStore db](https://www.eventstore.com/) as a backing store.
