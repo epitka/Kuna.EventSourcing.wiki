@@ -1,4 +1,4 @@
-To give a high level of how to work with this library we will use sample application that is part of the repository.
+For a high level  overview of how to work with this library we will use sample application that is part of the repository.
 
 Central concept we will work with is an aggregate root. Before we start let's first define what aggregate consists of as that will make it easier to follow along. In DDD terminology an aggregate is an entity. Entity has 3 attributes: never-changing identity, state and behavior. 
 Identity is represented by aggregate Id, usually `Guid`, but can also be number or string as well.
