@@ -125,8 +125,55 @@ public class OpenShoppingCartHandler: IHandleCommand<OpenShoppingCart>
 ```
 
 ### Subscribing to events
+In event-driven systems, we want to take some action when an aggregate event happens.  Maybe we want to dispatch  in-process command, send a command to a queue, transform an aggregate event into an integration event and push it into event bus etc.
+All you need to do to subscribe to aggregate events is tell library which stream events you are listening to when bootstrapping and implement an event handler.  
 
-TODO
+```
+        this.Services.AddEventStore(
+            configuration: this.Configuration.Build(),
+            eventStoreConnectionStringName: "EventStore",
+            assembliesWithAggregateEvents: new[] { this.GetType().Assembly },
+            subscriptionSettings: new[]
+            {
+                new StreamSubscriptionSettings(
+                    "$ce-cart",
+                    StreamPosition.Start),
+            });
+```
+
+```
+internal class ShoppingCartConfirmedHandler : IHandleEvent<ShoppingCartConfirmed>
+{
+    private readonly IAggregateStreamReader streamReader;
+
+    public ShoppingCartConfirmedHandler(
+           IAggregateStreamReader streamReader,
+           IEventBus eventBus)
+    {
+        this.streamReader = streamReader;
+        this.eventBus = eventBus;
+    }
+
+    public async Task Handle(ShoppingCartConfirmed @event, CancellationToken ct)
+    {
+        var events = await this.streamReader.GetEvents("cart-" + @event.CartId, ct);
+        var state = new ShoppingCart.State();
+        state.InitWith(events);
+
+        // TODO: this could be pushed into ASB, Pulsar, Kafka, RabbitMQ etc.
+        var cartFinalized =
+            CartFinalized.Create(
+                @event.CartId,
+                state.ClientId,
+                state.ProductItems.ToList(),
+                state.TotalPrice,
+                @event.ConfirmedAt
+            );
+
+        await eventBus.Publish(cartFinalized, cancellationToken);
+    }
+}
+```
 
 
 
