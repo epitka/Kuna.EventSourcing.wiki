@@ -1,4 +1,4 @@
-For a high level  overview of how to work with this library we will use sample application that is part of the repository.
+### ### For a high level  overview of how to work with this library we will use sample application that is part of the repository.
 
 Central concept we will work with is an aggregate root. Before we start let's first define what aggregate consists of as that will make it easier to follow along. In DDD terminology an aggregate is an entity. Entity has 3 attributes: never-changing identity, state and behavior. 
 Identity is represented by aggregate Id, usually `Guid`, but can also be number or string as well.
@@ -68,6 +68,14 @@ public partial class ShoppingCart
 ### Setting identity of the aggregate
 
 In order to set identity of the aggregate, `SetId` method must be called. You should call this method for `Create` type event; however, method is idempotent and will not throw, unless you try to change identity of the aggregate.
+
+### Getting state of the aggregate
+
+Sometimes it is necessary to get the internal state of the aggregate. This is done via the `GetState()` method, which clones the internal state of the aggregate before returning it. This is heavily used in tests to compare before and after state.
+
+### Exposing getters on aggregate
+
+Instead of always cloning a full state, you can expose fields by mapping it to the property on the state. Just make sure that you deep clone any mutable types, to prevent leaking of the state outside of the aggregate. A `DeepClone` convenience extension method can be used for this. You should not overuse this feature, but structure your code so that you do not have to expose state outside of the aggregate.
 
 ### Persisting aggregate
 
